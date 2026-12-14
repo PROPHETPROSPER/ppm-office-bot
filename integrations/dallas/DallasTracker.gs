@@ -55,6 +55,7 @@ function dallasTelegram(method, token, payload) {
 }
 
 function runDallasDelivery() {
+  if (Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd') < '2026-12-18') return;
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
